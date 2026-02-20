@@ -1,5 +1,6 @@
 package pageObjects;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -27,44 +28,44 @@ public class RegistrationPage {
         this.driver = driver;
     }
 
-    //Заполнить поле Имя
+    @Step("Заполнить поле Имя")
     public void fillInFieldName(String name) {
         new WebDriverWait(driver, Duration.ofSeconds(5))
                 .until(ExpectedConditions.visibilityOfElementLocated(fieldName));
         driver.findElement(fieldName).sendKeys(name);
     }
-    //Заполнить поле Email
+    @Step("Заполнить поле Email")
     public void fillInFieldEmail(String email) {
         new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.visibilityOfElementLocated(fieldEmail));
         driver.findElement(fieldEmail).sendKeys(email);
     }
-    //Заполнить поле Пароль
+    @Step("Заполнить поле Пароль")
     public void fillInFieldPassword(String password) {
         new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.visibilityOfElementLocated(fieldPassword));
         driver.findElement(fieldPassword).sendKeys(password);
     }
-    //Получить сообщение о некорректном пароле
+    @Step("Получить сообщение о некорректном пароле")
     public String getPasswordMessageError() {
         new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.visibilityOfElementLocated(passwordMessageError));
         return driver.findElement(passwordMessageError).getText();
     }
-    //Клик по кнопку Зарегистрироваться
+    @Step("Клик по кнопку Зарегистрироваться")
     public void clickRegisterButton() {
         new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.elementToBeClickable(registerButton));
         driver.findElement(registerButton).click();
     }
-    //Клик по ссылку Войти
+    @Step("Клик по ссылку Войти")
     public void clickLoginLink() {
         new WebDriverWait(driver, Duration.ofSeconds(3))
             .until(ExpectedConditions.elementToBeClickable(loginLink));
         driver.findElement(loginLink).click();
     }
 
-    //Метод для регистрации
+    @Step("Метод для регистрации")
     public void registration(String name, String email,String password) {
         fillInFieldName(name);
         fillInFieldEmail(email);

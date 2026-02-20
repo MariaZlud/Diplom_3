@@ -34,13 +34,14 @@ public class BaseTest {
             WebDriverManager.chromedriver().setup();
             driver = new ChromeDriver();
         }
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
         wait.until(ExpectedConditions.numberOfWindowsToBe(1));
         driver.manage().window().maximize();
     }
 
     @After
     public void tearDown() {
+        StepUser stepUser = new StepUser();
         if (token != null) {
             stepUser.deleteUser(token);
         }

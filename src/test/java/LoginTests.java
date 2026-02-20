@@ -1,4 +1,6 @@
 import base.StepUser;
+import base.User;
+import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
 import org.junit.Before;
@@ -16,13 +18,15 @@ public class LoginTests extends BaseTest{
 
     @Before
     public void upUser() {
-        stepUser = new StepUser();
-        Response response = stepUser.createUser(RANDOM_NAME, RANDOM_EMAIL, PASSWORD);
+        StepUser stepUser = new StepUser();
+        User user = StepUser.dataUser();
+        Response response = stepUser.createUser(user);
         this.token = response.path("accessToken");
     }
 
     @Test
     @DisplayName("Log in using the 'Log in to account' button")
+    @Description("Verifying the user's successful login")
     public void logButtonLogInAccount() {
         driver.get(BASE_URL);
         mainPage = new MainPage(driver);
@@ -35,6 +39,7 @@ public class LoginTests extends BaseTest{
 
     @Test
     @DisplayName("Log in via the 'Personal account' button")
+    @Description("Verifying the user's successful login")
     public void logButtonPersonalAccount() {
         driver.get(BASE_URL);
         mainPage = new MainPage(driver);
@@ -47,6 +52,7 @@ public class LoginTests extends BaseTest{
 
     @Test
     @DisplayName("Log in via the 'Log in' button in the registration form")
+    @Description("Verifying the user's successful login")
     public void logRegistrationForm() {
         driver.get(REGISTRATION_PAGE_URL);
         registrationPage = new RegistrationPage(driver);
@@ -60,6 +66,7 @@ public class LoginTests extends BaseTest{
 
     @Test
     @DisplayName("Login via the password recovery form")
+    @Description("Verifying the user's successful login")
     public void logPasswordRecoveryForm() {
         driver.get(PASSWORD_RECOVERY_URL);
         passwordRecoveryPage = new PasswordRecoveryPage(driver);

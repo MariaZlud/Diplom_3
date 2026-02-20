@@ -1,3 +1,4 @@
+import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import org.junit.Test;
 import pageObjects.LoginPage;
@@ -13,6 +14,7 @@ public class RegistrationTests extends BaseTest{
 
     @Test
     @DisplayName("Successful user registration")
+    @Description("Verification that upon successful registration, the user is redirected to the login page")
     public void successfulRegistration() {
         driver.get(REGISTRATION_PAGE_URL);
         registrationPage = new RegistrationPage(driver);
@@ -26,6 +28,7 @@ public class RegistrationTests extends BaseTest{
 
     @Test
     @DisplayName("Error for incorrect password")
+    @Description("Checking that an error message appears when you enter an invalid password")
     public void checkIncorrectPasswordError() {
         driver.get(REGISTRATION_PAGE_URL);
         registrationPage = new RegistrationPage(driver);

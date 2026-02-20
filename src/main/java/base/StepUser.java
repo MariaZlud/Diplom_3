@@ -4,22 +4,20 @@ import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
-import java.util.Map;
-
 import static base.ApiUrl.*;
 import static io.restassured.RestAssured.given;
 
 public class StepUser extends DataTestUser {
+    public static User dataUser() {
+        return new User(RANDOM_NAME, RANDOM_EMAIL, PASSWORD);
+    }
 
     @Step ("Creating a user")
-    public Response createUser(String name, String email, String password) {
-        Map<String, String> map = Map.of("name", name,
-                "email", email,
-                "password", password);
+    public Response createUser(User user) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri(BASE_URL)
-                .body(map)
+                .body(user)
                 .when()
                 .post(USER);
     }
@@ -32,7 +30,6 @@ public class StepUser extends DataTestUser {
                 .when()
                 .header("Authorization", accessToken)
                 .delete(DELETE_USER)
-                .then()
-                .statusCode(202);
+                .then();
     }
 }

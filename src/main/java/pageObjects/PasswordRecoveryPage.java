@@ -1,5 +1,6 @@
 package pageObjects;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -17,7 +18,7 @@ public class PasswordRecoveryPage {
         this.driver = driver;
     }
 
-    //Клик по ссылке Войти
+    @Step("Клик по ссылке Войти")
     public void clickLoginLink() {
         new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.elementToBeClickable(loginLink));
